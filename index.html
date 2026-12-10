@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Christian S. De Luna — Portfolio</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --surface: #111b2e;
+    --surface-2: #162238;
+    --border: #24344d;
+    --text: #e6edf7;
+    --muted: #9fb0c7;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  html, body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11, 18, 32, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand { font-weight: 700; font-size: 14px; color: var(--text); }
+  .brand span { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-left: 6px; }
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .nav-btn:hover { color: var(--text); background: var(--surface); }
+  .nav-btn.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  section:last-child { margin-bottom: 0; }
+  section.highlighted { border-color: var(--accent); }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sec-head h2 { font-size: 16px; font-weight: 700; }
+  .sec-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .hero-kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+  .hero-title { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+  .hero-sub { font-size: 13px; color: var(--muted); max-width: 720px; margin-bottom: 12px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .link-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+
+  .link-pill.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  .two-col, .skills-grid, .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .info-cell, .skill-group, .entry, .proj-detail, .contact-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+  }
+
+  .info-cell .label, .contact-box span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .info-cell .val, .contact-box { font-size: 13px; color: var(--text); }
+
+  .filter-bar, .proj-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+  .filter-btn {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .filter-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .skill-group.hidden { display: none; }
+  .skill-group h3 { font-size: 13px; color: var(--accent); margin-bottom: 7px; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .entry { margin-bottom: 8px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .entry-meta { font-family: var(--mono); font-size: 11px; color: var(--accent); margin: 2px 0 6px; }
+  ul { padding-left: 18px; font-size: 13px; color: var(--muted); }
+  li { margin-bottom: 3px; }
+  li:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text);
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .proj-tab {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .proj-tab.active { border-color: var(--accent); color: var(--accent); }
+  .proj-header-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .proj-header-line h3 { font-size: 15px; font-weight: 800; }
+  .proj-role { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .proj-summary { font-size: 13px; color: var(--text); margin-bottom: 8px; }
+  .proj-stack { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .contact-box a { color: var(--text); text-decoration: none; word-break: break-word; }
+  .contact-box a:hover { color: var(--accent); text-decoration: underline; }
+
+  footer {
+    max-width: 920px;
+    margin: 14px auto 20px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .two-col, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="topbar" aria-label="Portfolio sections">
+    <div class="brand">Luis De Luna <span>BSIT-GD</span></div>
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-btn active" type="button" data-target="sec-home">Home</button>
+      <button class="nav-btn" type="button" data-target="sec-about">About Me</button>
+      <button class="nav-btn" type="button" data-target="sec-skills">Skills</button>
+      <button class="nav-btn" type="button" data-target="sec-exp">Experience &amp; Research</button>
+      <button class="nav-btn" type="button" data-target="sec-projects">Projects</button>
+      <button class="nav-btn" type="button" data-target="sec-edu">Education &amp; Awards</button>
+      <button class="nav-btn" type="button" data-target="sec-contact">Contact</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="sec-home" class="highlighted">
+      <div class="hero-kicker">UPHSD Molino Campus · 2023–2027 · Imus, Cavite</div>
+      <h1 class="hero-title">Luis Christian S. De Luna</h1>
+      <p class="hero-sub">BSIT Major in Game Development student focused on 3D simulation architecture, real-time multiplayer networking, and database-driven applications across Godot Engine, Unity, Python, and SQL.</p>
+      <div class="cta-row">
+        <a class="link-pill primary" href="https://github.com/LuisDeLuna03" target="_blank" rel="noopener">GitHub</a>
+        <a class="link-pill" href="https://www.linkedin.com/in/luis-de-luna-a552862aa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link-pill" href="mailto:luispogi2015@gmail.com">luispogi2015@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="sec-about">
+      <div class="sec-head"><h2>About Me</h2><span class="sec-tag">02 / OVERVIEW</span></div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">BSIT – Game Development student at the University of Perpetual Help System DALTA, Molino Campus (2023–2027), focused on gameplay systems, physics/collision reliability, and local/cloud data persistence.</p>
+      <div class="two-col">
+        <div class="info-cell"><span class="label">PROGRAM</span><span class="val">BSIT – Major in Game Development (2023–2027)</span></div>
+        <div class="info-cell"><span class="label">CAMPUS</span><span class="val">University of Perpetual Help System DALTA – Molino</span></div>
+        <div class="info-cell"><span class="label">LOCATION</span><span class="val">Imus, Cavite, Philippines</span></div>
+        <div class="info-cell"><span class="label">TARGET ROLES</span><span class="val">Game Developer / Software / IT Intern</span></div>
+      </div>
+    </section>
+
+    <section id="sec-skills">
+      <div class="sec-head"><h2>Skills</h2><span class="sec-tag">03 / CAPABILITIES</span></div>
+      <div class="filter-bar" role="group" aria-label="Filter skills">
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="engines">Engines &amp; 3D</button>
+        <button class="filter-btn" type="button" data-filter="code">Languages &amp; Data</button>
+        <button class="filter-btn" type="button" data-filter="workflow">Workflow &amp; Soft Skills</button>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group" data-cat="engines">
+          <h3>Game Engines &amp; 3D Tools</h3>
+          <div class="chip-list">
+            <span class="chip">Godot v4.7</span><span class="chip">Jolt Physics 3D</span><span class="chip">Unity 2022 LTS</span>
+            <span class="chip">Blender v4.5</span><span class="chip">BlenderGIS</span><span class="chip">Cisco Packet Tracer</span>
+          </div>
+        </div>
+        <div class="skill-group" data-cat="code">
+          <h3>Programming Languages</h3>
+          <div class="chip-list">
+            <span class="chip">GDScript</span><span class="chip">C#</span><span class="chip">Python</span>
+            <span class="chip">Dart</span><span class="chip">SQL</span><span class="chip">HTML5 / CSS3</span>
+          </div>
+        </div>
+        <div class="skill-group" data-cat="code">
+          <h3>Databases &amp; Cloud</h3>
+          <div class="chip-list">
+            <span class="chip">Supabase REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">Firebase</span><span class="chip">SQLite</span>
+          </div>
+        </div>
+        <div class="skill-group" data-cat="workflow">
+          <h3>Workflow &amp; Professional Skills</h3>
+          <div class="chip-list">
+            <span class="chip">Git &amp; GitHub</span><span class="chip">ISO 25010 QA Testing</span><span class="chip">Technical Documentation</span>
+            <span class="chip">Team Collaboration</span><span class="chip">Problem Solving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-exp">
+      <div class="sec-head"><h2>Experience &amp; Research</h2><span class="sec-tag">04 / PRACTICE &amp; INQUIRY</span></div>
+      <div class="entry">
+        <div class="entry-title">Academic Game &amp; Software Development · 2025–2026</div>
+        <div class="entry-meta">Lead Developer (CourseDrive) &amp; Developer (Corner Clash, Project Rival: Adapt) · UPHSD Molino</div>
+        <ul>
+          <li>Built core gameplay architecture, physics and multiplayer networking modules, and database synchronization across 3D and 2D projects.</li>
+          <li>Collaborated with teammates on feature planning, test cases, technical documentation, and live panel demonstrations.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-title">CourseDrive: LTO-Aligned 3D Driver Education &amp; Evaluation Simulator (2026)</div>
+        <div class="entry-meta">Research / Capstone</div>
+        <ul>
+          <li>Structured scoring around practical driving (70%) and theoretical quiz results (30%) with a 75% passing threshold and violation tracking across 5 stages.</li>
+          <li>Automated test data setup via <code>seed_mock_students.py</code> (30 mock student accounts) and verified Android/itch.io builds.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-title">Project Rival: Adapt: Adaptive AI in 2D Arena Shooters (2025–2026)</div>
+        <div class="entry-meta">AI in Games Project</div>
+        <ul>
+          <li>Tracked shooting accuracy, movement consistency, and aggression in real time to switch AI modes across Aggressive, Defensive, and Balanced.</li>
+          <li>Evaluated with IT students and faculty under ISO 25010 criteria, achieving satisfactory ratings across tested dimensions.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sec-projects">
+      <div class="sec-head"><h2>Projects</h2><span class="sec-tag">05 / SELECT A BUILD</span></div>
+      <div class="proj-selector" role="tablist" aria-label="Select project">
+        <button class="proj-tab active" type="button" data-proj="coursedrive">CourseDrive (2026)</button>
+        <button class="proj-tab" type="button" data-proj="cornerclash">Corner Clash (2026)</button>
+        <button class="proj-tab" type="button" data-proj="rival">Project Rival: Adapt (2025–2026)</button>
+      </div>
+      <div id="project-panel" class="proj-detail"></div>
+    </section>
+
+    <section id="sec-edu">
+      <div class="sec-head"><h2>Education &amp; Awards</h2><span class="sec-tag">06 / ACADEMIC RECORD</span></div>
+      <div class="two-col">
+        <div class="info-cell">
+          <span class="label">EDUCATION · 2023–2027</span>
+          <div class="val" style="font-weight:700; margin-bottom:3px;">BSIT – Major in Game Development</div>
+          <div class="val" style="color:var(--muted);">University of Perpetual Help System DALTA – Molino Campus, Cavite. Coursework in game architecture, OOP, databases, networking, software testing, and HCI.</div>
+        </div>
+        <div class="info-cell">
+          <span class="label">AWARDS &amp; RECOGNITION · 2026</span>
+          <div class="val" style="font-weight:700; margin-bottom:3px;">15th IT Skills Olympics (ITSO 2026)</div>
+          <div class="val" style="color:var(--muted);">Participant / Presenter · University of Makati (2026).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-contact">
+      <div class="sec-head"><h2>Contact</h2><span class="sec-tag">07 / DIRECT LINKS</span></div>
+      <div class="contact-grid">
+        <div class="contact-box"><span>EMAIL</span><a href="mailto:luispogi2015@gmail.com">luispogi2015@gmail.com</a></div>
+        <div class="contact-box"><span>LOCATION</span>Imus, Cavite, Philippines</div>
+        <div class="contact-box"><span>GITHUB</span><a href="https://github.com/LuisDeLuna03" target="_blank" rel="noopener">github.com/LuisDeLuna03</a></div>
+        <div class="contact-box"><span>LINKEDIN</span><a href="https://www.linkedin.com/in/luis-de-luna-a552862aa/" target="_blank" rel="noopener">linkedin.com/in/luis-de-luna-a552862aa</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Luis Christian S. De Luna &middot; BSIT &ndash; Game Development Portfolio
+  </footer>
+
+  <script>
+    (function () {
+      const PROJECTS = {
+        coursedrive: {
+          title: "CourseDrive",
+          role: "Lead Developer · 2026",
+          summary: "3D mobile driver education simulator in Godot 4 with Jolt Physics 3D aligned to Philippine LTO rules (RA 4136) across 5 stages, including SM MOA and BGC.",
+          bullets: [
+            "Enforced a 75% passing score and real-time violation detection with hybrid SQLite and Supabase REST API sync.",
+            "Optimized Android and itch.io builds, and built <code>seed_mock_students.py</code> to seed 30 mock student accounts for testing."
+          ],
+          stack: "Godot Engine v4.7 · GDScript · Jolt Physics 3D · Python · SQLite · Supabase · Firebase"
+        },
+        cornerclash: {
+          title: "Corner Clash",
+          role: "Developer · 2026",
+          summary: "3D mecha arena boxing game in Godot 4 with custom Blender-rigged robots, KO camera sequences, particle systems, and audio-reactive UI.",
+          bullets: [
+            "Implemented 2-player multiplayer networking via high-level ENet and custom RPC data serialization.",
+            "Added synchronized match state binding, live chat/whisper commands, and responsive combat feedback."
+          ],
+          stack: "Godot Engine v4.7 · GDScript · ENet Multiplayer · Blender v4.5"
+        },
+        rival: {
+          title: "Project Rival: Adapt",
+          role: "Developer · 2025–2026",
+          summary: "2D top-down arena shooter in Unity (2022 LTS) and C# for Android and Windows with an adaptive AI opponent.",
+          bullets: [
+            "Tracked player accuracy, movement consistency, and aggression in real time to switch AI modes across Aggressive, Defensive, and Balanced.",
+            "Evaluated under ISO 25010 quality criteria, achieving satisfactory ratings across tested dimensions."
+          ],
+          stack: "Unity 2022 LTS · C#"
+        }
+      };
+
+      const panel = document.getElementById("project-panel");
+      const projTabs = document.querySelectorAll(".proj-tab");
+
+      function renderProject(key) {
+        const p = PROJECTS[key];
+        if (!p) return;
+        panel.innerHTML = `
+          <div class="proj-header-line"><h3>${p.title}</h3><span class="proj-role">${p.role}</span></div>
+          <p class="proj-summary">${p.summary}</p>
+          <ul>${p.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          <div class="proj-stack">Stack: ${p.stack}</div>
+        `;
+      }
+
+      projTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          projTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          renderProject(tab.dataset.proj);
+        });
+      });
+      renderProject("coursedrive");
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const skillGroups = document.querySelectorAll(".skill-group");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          skillGroups.forEach(group => {
+            group.classList.toggle("hidden", !(filter === "all" || group.dataset.cat === filter));
+          });
+        });
+      });
+
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const sections = document.querySelectorAll("main section");
+      navBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetEl = document.getElementById(btn.dataset.target);
+          navBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          sections.forEach(sec => sec.classList.remove("highlighted"));
+          if (targetEl) {
+            targetEl.classList.add("highlighted");
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
